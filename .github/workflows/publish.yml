@@ -38,6 +38,9 @@ jobs:
           git clone --single-branch --branch main \
             https://github.com/ToolsBoXCompany/ToolsBoXMachine.git contents
 
+      - name: Customize ToolsBoXMachine contents
+        run: python3 scripts/customize-contents.py contents
+
       - name: Read source revisions
         id: revisions
         run: |

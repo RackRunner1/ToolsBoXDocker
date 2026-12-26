@@ -6,7 +6,8 @@ Ready-to-use Docker image to self-host **ToolsBoXMachine**, served by
 Every day at **00:00 UTC**, the GitHub Actions workflow:
 
 1. clones `ToolsBoXCompany/ToolsBoXWeb` from the `server-edition` branch into `server/`;
-2. clones `ToolsBoXCompany/ToolsBoXMachine` from the `main` branch into `contents/`;
+2. clones `ToolsBoXCompany/ToolsBoXMachine` from the `main` branch into `contents/`
+   and customizes it with `scripts/customize-contents.py`;
 3. builds the Docker image with the compiled Go server and the embedded site;
 4. pushes the image to `ghcr.io/toolsboxcompany/toolsboxdocker:latest` and
    `ghcr.io/toolsboxcompany/toolsboxdocker:YYYY.MM.DD`;
