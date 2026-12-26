@@ -5,11 +5,11 @@ Ready-to-use Docker image to self-host **ToolsBoXMachine**, served by
 
 Every day at **00:00 UTC**, the GitHub Actions workflow:
 
-1. clones `RackRunner1/ToolsBoXWeb` from the `server-edition` branch into `server/`;
-2. clones `RackRunner1/ToolsBoXMachine` from the `main` branch into `contents/`;
+1. clones `ToolsBoXCompany/ToolsBoXWeb` from the `server-edition` branch into `server/`;
+2. clones `ToolsBoXCompany/ToolsBoXMachine` from the `main` branch into `contents/`;
 3. builds the Docker image with the compiled Go server and the embedded site;
-4. pushes the image to `ghcr.io/rackrunner1/toolsboxdocker:latest` and
-   `ghcr.io/rackrunner1/toolsboxdocker:YYYY.MM.DD`;
+4. pushes the image to `ghcr.io/toolsboxcompany/toolsboxdocker:latest` and
+   `ghcr.io/toolsboxcompany/toolsboxdocker:YYYY.MM.DD`;
 5. creates a GitHub release tagged and named `YYYY.MM.DD`, with categorized
    release notes combining conventional commits from ToolsBoXDocker, ToolsBoXWeb
    and ToolsBoXMachine since the previous release.
@@ -19,7 +19,7 @@ The workflow can also be started manually from the **Actions** tab.
 ## Usage
 
 ```sh
-docker run -d --name toolsbox -p 7000:7000 ghcr.io/rackrunner1/toolsboxdocker:latest
+docker run -d --name toolsbox -p 7000:7000 ghcr.io/toolsboxcompany/toolsboxdocker:latest
 ```
 
 The site is then available at <http://localhost:7000>.
@@ -31,7 +31,7 @@ The site is then available at <http://localhost:7000>.
 To automatically restart the container with Docker:
 
 ```sh
-docker run -d --name toolsbox --restart unless-stopped -p 7000:7000 ghcr.io/rackrunner1/toolsboxdocker:latest
+docker run -d --name toolsbox --restart unless-stopped -p 7000:7000 ghcr.io/toolsboxcompany/toolsboxdocker:latest
 ```
 
 ## Docker Compose
@@ -41,7 +41,7 @@ Create a `compose.yaml` file:
 ```yaml
 services:
   toolsbox:
-    image: ghcr.io/rackrunner1/toolsboxdocker:latest
+    image: ghcr.io/toolsboxcompany/toolsboxdocker:latest
     container_name: toolsbox
     restart: unless-stopped
     ports:
@@ -75,16 +75,16 @@ docker run -d --name toolsbox \
   -p 7000:8080 \
   -e TBXM_PORT=8080 \
   -e TBXM_MAINTENANCE=true \
-  ghcr.io/rackrunner1/toolsboxdocker:latest
+  ghcr.io/toolsboxcompany/toolsboxdocker:latest
 ```
 
 ## Local Development
 
 ```sh
 git clone --depth 1 --single-branch --branch server-edition \
-  https://github.com/RackRunner1/ToolsBoXWeb.git server
+  https://github.com/ToolsBoXCompany/ToolsBoXWeb.git server
 git clone --depth 1 --single-branch --branch main \
-  https://github.com/RackRunner1/ToolsBoXMachine.git contents
+  https://github.com/ToolsBoXCompany/ToolsBoXMachine.git contents
 
 docker build -t toolsboxdocker:local .
 docker run --rm -p 7000:7000 toolsboxdocker:local
@@ -95,8 +95,8 @@ by the workflow on each build.
 
 ## About the GHCR Image
 
-- The published image is `ghcr.io/rackrunner1/toolsboxdocker:latest`, with an
+- The published image is `ghcr.io/toolsboxcompany/toolsboxdocker:latest`, with an
   additional dated tag using the UTC build date in `YYYY.MM.DD` format
-  (for example `ghcr.io/rackrunner1/toolsboxdocker:2026.12.26`).
+  (for example `ghcr.io/toolsboxcompany/toolsboxdocker:2026.12.26`).
 - For `docker run` to work without authentication, the GHCR package must be
   **public** (Package settings → Change visibility → Public).

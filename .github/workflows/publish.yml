@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/rackrunner1/toolsboxdocker
+  IMAGE: ghcr.io/toolsboxcompany/toolsboxdocker
 
 jobs:
   publish:
@@ -31,12 +31,12 @@ jobs:
       - name: Clone ToolsBoXWeb (server-edition)
         run: |
           git clone --single-branch --branch server-edition \
-            https://github.com/RackRunner1/ToolsBoXWeb.git server
+            https://github.com/ToolsBoXCompany/ToolsBoXWeb.git server
 
       - name: Clone ToolsBoXMachine (main)
         run: |
           git clone --single-branch --branch main \
-            https://github.com/RackRunner1/ToolsBoXMachine.git contents
+            https://github.com/ToolsBoXCompany/ToolsBoXMachine.git contents
 
       - name: Read source revisions
         id: revisions
