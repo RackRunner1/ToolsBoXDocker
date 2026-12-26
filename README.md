@@ -31,6 +31,28 @@ To automatically restart the container with Docker:
 docker run -d --name toolsbox --restart unless-stopped -p 7000:7000 ghcr.io/rackrunner1/toolsboxdocker:latest
 ```
 
+## Docker Compose
+
+Create a `compose.yaml` file:
+
+```yaml
+services:
+  toolsbox:
+    image: ghcr.io/rackrunner1/toolsboxdocker:latest
+    container_name: toolsbox
+    restart: unless-stopped
+    ports:
+      - "7000:7000"
+```
+
+Then start the service:
+
+```sh
+docker compose up -d
+```
+
+The site is available at <http://localhost:7000>.
+
 ## Configuration
 
 The image uses the following default configuration:
