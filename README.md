@@ -10,8 +10,7 @@ Every day at **00:00 UTC**, the GitHub Actions workflow:
 3. builds the Docker image with the compiled Go server and the embedded site;
 4. pushes the image to `ghcr.io/rackrunner1/toolsboxdocker:latest`.
 
-The workflow can also be started manually from the **Actions** tab, and it runs
-automatically whenever the `Dockerfile` or the workflow changes on `main`.
+The workflow can also be started manually from the **Actions** tab.
 
 ## Usage
 
