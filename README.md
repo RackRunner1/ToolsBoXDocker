@@ -11,7 +11,8 @@ Every day at **00:00 UTC**, the GitHub Actions workflow:
 4. pushes the image to `ghcr.io/rackrunner1/toolsboxdocker:latest` and
    `ghcr.io/rackrunner1/toolsboxdocker:YYYY.MM.DD`;
 5. creates a GitHub release tagged and named `YYYY.MM.DD`, with categorized
-   release notes generated from conventional commits since the previous release.
+   release notes combining conventional commits from ToolsBoXDocker, ToolsBoXWeb
+   and ToolsBoXMachine since the previous release.
 
 The workflow can also be started manually from the **Actions** tab.
 
