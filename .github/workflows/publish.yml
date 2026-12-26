@@ -110,9 +110,8 @@ jobs:
           COMMIT_REGEX='^([a-zA-Z]+)(\(([^)]+)\))?!?:\ (.+)$'
 
           add_commit() {
-            local source="$1"
-            local hash="$2"
-            local msg="$3"
+            local hash="$1"
+            local msg="$2"
             local short="${hash:0:7}"
             local type scope commit_msg line
 
@@ -122,9 +121,9 @@ jobs:
               commit_msg="${BASH_REMATCH[4]}"
 
               if [ -n "$scope" ]; then
-                line="- [${source}] ${type}(${scope}): ${commit_msg} (\`${short}\`)"
+                line="- ${type}(${scope}): ${commit_msg} (\`${short}\`)"
               else
-                line="- [${source}] ${type}: ${commit_msg} (\`${short}\`)"
+                line="- ${type}: ${commit_msg} (\`${short}\`)"
               fi
 
               case "${type,,}" in
@@ -141,44 +140,51 @@ jobs:
                 *)        echo "$line" >> "$OTHER_FILE" ;;
               esac
             else
-              echo "- [${source}] ${msg} (\`${short}\`)" >> "$OTHER_FILE"
+              echo "- ${msg} (\`${short}\`)" >> "$OTHER_FILE"
             fi
           }
 
           log_repo() {
             local repo="$1"
-            local source="$2"
-            shift 2
+            shift
             local hash msg
             while IFS='|' read -r hash msg; do
               [ -z "$hash" ] && continue
-              add_commit "$source" "$hash" "$msg"
+              add_commit "$hash" "$msg"
             done < <(git -C "$repo" log "$@" --pretty=tformat:"%H|%s" --no-merges)
           }
 
+          COMMITS_FILE=$(mktemp)
+
           if [ -n "$PREV_DOCKER" ] && git cat-file -e "${PREV_DOCKER}^{commit}" 2>/dev/null; then
-            log_repo "." "ToolsBoXDocker" "${PREV_DOCKER}..HEAD"
+            git log "${PREV_DOCKER}..HEAD" --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           elif [ -n "$PREV_TAG" ]; then
-            log_repo "." "ToolsBoXDocker" "${PREV_TAG}..HEAD"
+            git log "${PREV_TAG}..HEAD" --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           else
-            log_repo "." "ToolsBoXDocker"
+            git log --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           fi
 
           if [ -n "$PREV_WEB" ] && git -C server cat-file -e "${PREV_WEB}^{commit}" 2>/dev/null; then
-            log_repo "server" "ToolsBoXWeb" "${PREV_WEB}..HEAD"
+            git -C server log "${PREV_WEB}..HEAD" --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           elif [ -n "$PREV_CREATED_AT" ]; then
-            log_repo "server" "ToolsBoXWeb" "--since=${PREV_CREATED_AT}"
+            git -C server log --since="${PREV_CREATED_AT}" --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           else
-            log_repo "server" "ToolsBoXWeb"
+            git -C server log --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           fi
 
           if [ -n "$PREV_MACHINE" ] && git -C contents cat-file -e "${PREV_MACHINE}^{commit}" 2>/dev/null; then
-            log_repo "contents" "ToolsBoXMachine" "${PREV_MACHINE}..HEAD"
+            git -C contents log "${PREV_MACHINE}..HEAD" --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           elif [ -n "$PREV_CREATED_AT" ]; then
-            log_repo "contents" "ToolsBoXMachine" "--since=${PREV_CREATED_AT}"
+            git -C contents log --since="${PREV_CREATED_AT}" --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           else
-            log_repo "contents" "ToolsBoXMachine"
+            git -C contents log --pretty=tformat:"%H|%s" --no-merges >> "$COMMITS_FILE"
           fi
+
+          while IFS='|' read -r hash msg; do
+            [ -z "$hash" ] && continue
+            add_commit "$hash" "$msg"
+          done < "$COMMITS_FILE"
+          rm -f "$COMMITS_FILE"
 
           append_section() {
             local file="$1"
