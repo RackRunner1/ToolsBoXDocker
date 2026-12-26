@@ -8,7 +8,8 @@ Every day at **00:00 UTC**, the GitHub Actions workflow:
 1. clones `RackRunner1/ToolsBoXWeb` from the `server-edition` branch into `server/`;
 2. clones `RackRunner1/ToolsBoXMachine` from the `main` branch into `contents/`;
 3. builds the Docker image with the compiled Go server and the embedded site;
-4. pushes the image to `ghcr.io/rackrunner1/toolsboxdocker:latest`.
+4. pushes the image to `ghcr.io/rackrunner1/toolsboxdocker:latest` and
+   `ghcr.io/rackrunner1/toolsboxdocker:YYYY.MM.DD`.
 
 The workflow can also be started manually from the **Actions** tab.
 
@@ -91,6 +92,8 @@ by the workflow on each build.
 
 ## About the GHCR Image
 
-- The published image is `ghcr.io/rackrunner1/toolsboxdocker:latest`.
+- The published image is `ghcr.io/rackrunner1/toolsboxdocker:latest`, with an
+  additional dated tag using the UTC build date in `YYYY.MM.DD` format
+  (for example `ghcr.io/rackrunner1/toolsboxdocker:2026.12.26`).
 - For `docker run` to work without authentication, the GHCR package must be
   **public** (Package settings → Change visibility → Public).
