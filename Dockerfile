@@ -20,6 +20,7 @@ COPY contents/ /var/www/tbxm/
 ENV TBXM_HOST=0.0.0.0 \
     TBXM_PORT=7000 \
     TBXM_ROOT=/var/www/tbxm \
+    TBXM_ALLOW_DOTFILES=.assets \
     TBXM_COMPRESSION=true \
     TBXM_MAINTENANCE=false
 

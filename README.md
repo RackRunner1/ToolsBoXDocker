@@ -65,6 +65,7 @@ The image uses the following default configuration:
 | `TBXM_HOST` | `0.0.0.0` | Server listen address |
 | `TBXM_PORT` | `7000` | Listen port inside the container |
 | `TBXM_ROOT` | `/var/www/tbxm` | Directory containing the ToolsBoXMachine site |
+| `TBXM_ALLOW_DOTFILES` | `.assets` | Dotfile names allowed to be served |
 | `TBXM_COMPRESSION` | `true` | Gzip compression for text responses |
 | `TBXM_MAINTENANCE` | `false` | Maintenance mode (`503`) |
 
