@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-REMOVED_PAGES = ("app", "about", "philosophy", "status")
+REMOVED_PAGES = ("app", "about", "philosophy")
 TOOLSBOX_DOCKER_URL = "https://github.com/ToolsBoXCompany/ToolsBoXDocker"
 GITHUB_MACHINE_RE = re.compile(
     r"https://github\.com/[A-Za-z0-9_.-]+/ToolsBoXMachine"
