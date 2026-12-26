@@ -9,7 +9,9 @@ Every day at **00:00 UTC**, the GitHub Actions workflow:
 2. clones `RackRunner1/ToolsBoXMachine` from the `main` branch into `contents/`;
 3. builds the Docker image with the compiled Go server and the embedded site;
 4. pushes the image to `ghcr.io/rackrunner1/toolsboxdocker:latest` and
-   `ghcr.io/rackrunner1/toolsboxdocker:YYYY.MM.DD`.
+   `ghcr.io/rackrunner1/toolsboxdocker:YYYY.MM.DD`;
+5. creates a GitHub release tagged and named `YYYY.MM.DD`, with categorized
+   release notes generated from conventional commits since the previous release.
 
 The workflow can also be started manually from the **Actions** tab.
 
