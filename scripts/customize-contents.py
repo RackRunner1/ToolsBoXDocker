@@ -45,6 +45,13 @@ def update_navbar(path: Path) -> None:
     html = read(path)
     html = remove_anchor(html, r"/pages/app")
     html = remove_anchor(html, r"https://mastodon\.social/[^\"]*")
+    # Remove the edition label next to the logo.
+    html = re.sub(
+        r"[ \t]*<a\b(?=[^>]*\bclass=\"[^\"]*\bnav-edition\b[^\"]*\")[^>]*>.*?</a\s*>[ \t]*\n?",
+        "",
+        html,
+        flags=re.DOTALL,
+    )
     html = GITHUB_MACHINE_RE.sub(TOOLSBOX_DOCKER_URL, html)
     write(path, html)
 
