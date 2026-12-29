@@ -253,7 +253,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.tags.outputs.date }}
           name: ${{ steps.tags.outputs.date }}
